@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "networks": [
+    {
+      "name": "dataset_passport",
+      "front_man": "passport",
+      "hocon": "passport.network.json"
+    }
+  ],
+  "llm_router": {
+    "base_url": "browser://passport-rules",
+    "model": "passport-rules-v1",
+    "inference_type": "deterministic"
+  },
+  "peer_policy": {
+    "mode": "allowlist"
+  },
+  "allowed_peers": [],
+  "deployment": {
+    "mode": "static"
+  }
+}

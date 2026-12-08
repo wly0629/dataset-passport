@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="Inspect dataset provenance, reuse terms, and gaps using evidence from the dataset card.">
+  <title>Dataset Passport — Evidence Inspector</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to inspector</a>
+  <header class="top shell">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Dataset Passport</a>
+    <nav aria-label="Agent artifacts"><a href="./agent-manifest.json">Manifest ↗</a><a href="./passport.network.json">Network ↗</a></nav>
+  </header>
+  <main class="shell" id="workspace">
+    <div class="intro" data-enter>
+      <h1>Check the record<br>before you reuse the data.</h1>
+      <p class="deck">Ask about a dataset’s origin, stated terms, or intended use. Follow each answer back to the record, and see what the publisher left undocumented.</p>
+    </div>
+    <div class="workspace">
+      <aside class="catalog" aria-labelledby="catalog-title">
+        <h2 id="catalog-title" class="eyebrow">SAMPLE CATALOGUE</h2>
+        <div id="datasets" role="group" aria-labelledby="catalog-title"></div>
+        <p class="aside-note">Two invented datasets. No live customer records.</p>
+      </aside>
+      <div class="workspace-body">
+        <section aria-labelledby="dataset-title" class="inspector">
+          <div class="inspector-head"><div><h2 id="dataset-title">Dataset inspector</h2><p id="dataset-code" class="eyebrow"></p></div><span class="mode"><span class="dot"></span> Browser runtime</span></div>
+          <p id="dataset-summary"></p>
+          <form id="question-form" action="#">
+            <label for="question">What would you like to check?</label>
+            <div class="entry"><input id="question" name="question" placeholder="e.g. Is it suitable for forecasting?" maxlength="240" required disabled><button type="submit" id="ask" disabled>Inspect dataset <span aria-hidden="true">→</span></button></div>
+          </form>
+          <div id="presets" class="presets" aria-label="Example questions">
+            <button type="button" data-question="Where did the data come from?" disabled>Check origin</button>
+            <button type="button" data-question="What are the license terms and can I reuse it commercially?" disabled>Check reuse terms</button>
+            <button type="button" data-question="Is it suitable for forecasting?" disabled>Check suitability</button>
+            <button type="button" data-question="Which fields are missing?" disabled>Find missing fields</button>
+          </div>
+          <p id="status" class="status" role="status">Loading network and dataset records…</p>
+          <div id="findings"></div>
+          <details id="trace" hidden><summary>View execution trace</summary><ol id="trace-list"></ol></details>
+        </section>
+        <section class="record" id="dataset-record" aria-labelledby="record-title">
+          <h2 id="record-title">Dataset record</h2>
+          <dl id="fields"></dl>
+          <details id="rows" hidden><summary>Preview synthetic values</summary><div id="preview"></div></details>
+          <p class="aside-note">Declarations describe the sample scenario. Review the underlying evidence before making a reuse decision.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="shell foot"><span>Dataset Passport · Local prototype</span><span>Read-only · No key, account, or model service</span></footer>
+</body>
+</html>

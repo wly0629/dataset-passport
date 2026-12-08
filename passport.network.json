@@ -1,0 +1,88 @@
+{
+  "metadata": {
+    "description": "Inspect a synthetic dataset card for provenance, declared terms, scope and missing evidence.",
+    "sample_queries": [
+      "Where did the data come from?",
+      "What are the declared reuse terms?",
+      "Which fields are missing?"
+    ]
+  },
+  "tools": [
+    {
+      "name": "passport",
+      "function": {
+        "description": "Inspect one dataset for documentation evidence.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dataset": {
+              "type": "string",
+              "enum": [
+                "meter-lab",
+                "queue-lab"
+              ]
+            },
+            "inquiry": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            }
+          },
+          "required": [
+            "dataset",
+            "inquiry"
+          ]
+        }
+      },
+      "instructions": "Delegate a bounded question to evidence_reader and return only evidence-backed findings. A publisher declaration does not grant authorization.",
+      "tools": [
+        "evidence_reader"
+      ],
+      "allow": {
+        "to_downstream": {
+          "sly_data": []
+        },
+        "from_downstream": {
+          "sly_data": []
+        },
+        "to_upstream": {
+          "sly_data": []
+        },
+        "to_tracing": {
+          "sly_data": []
+        }
+      }
+    },
+    {
+      "name": "evidence_reader",
+      "function": {
+        "description": "Ask the site's read-only evidence capability for the selected documentation fields.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dataset": {
+              "type": "string",
+              "enum": [
+                "meter-lab",
+                "queue-lab"
+              ]
+            },
+            "inquiry": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240
+            }
+          },
+          "required": [
+            "dataset",
+            "inquiry"
+          ]
+        }
+      },
+      "instructions": "Use registered lookup_evidence. Mark missing fields as unknown; never infer permission from documentation or fitness from a license.",
+      "tools": []
+    }
+  ]
+}

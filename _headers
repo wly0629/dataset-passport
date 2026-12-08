@@ -1,0 +1,10 @@
+/*
+  Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; connect-src 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/passport.network.json
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
