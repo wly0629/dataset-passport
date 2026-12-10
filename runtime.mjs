@@ -9,6 +9,7 @@ const knownFields = Object.freeze({
 });
 const fieldNames = Object.keys(knownFields);
 const noField = /\b(missing|unknown|gaps?|undocumented|incomplete|unknowns)\b/i;
+const intentSeparator = /[?!;\n]+|(?:,\s*(?:and\s+)?|\band\s+|\.\s+)(?=(?:where|what|which|who|how|when|is|are|can|does|do|tell|show|check|list|describe|explain|report|include|give|identify|find|missing\s+fields?|(?:the\s+)?gaps?)\b)/i;
 const summary = /^(?:(?:show|view|inspect) (?:me )?)?(?:the )?(?:dataset |data )?(?:passport|overview|summary)\??$/i;
 const isObj = x => x !== null && typeof x === "object" && !Array.isArray(x);
 
@@ -130,16 +131,18 @@ export function runPassport(net, args, action, onTrace=()=>{}, budget=4) {
     emit("agent",id);
     if (n.tools.length === 1) return agent(n.tools[0], input);
     if (n.tools.length !== 0) throw new Error("This inference model only supports a single delegation path.");
-    const gapsOnly = noField.test(input.inquiry);
-    const fields = gapsOnly || summary.test(input.inquiry.trim())
-      ? fieldNames : fieldNames.filter(field => knownFields[field].test(input.inquiry));
+    const wantsGaps = noField.test(input.inquiry);
+    // A gap-check clause can name fields without requesting their known values.
+    const evidenceQuery = wantsGaps ? input.inquiry.split(intentSeparator).filter(clause => !noField.test(clause)).join(" ") : input.inquiry;
+    const requested = fieldNames.filter(field => knownFields[field].test(evidenceQuery));
+    const fields = wantsGaps || summary.test(input.inquiry.trim()) ? fieldNames : requested;
     if (!fields.length) return {status:"out_of_scope",findings:[]};
     if (action?.name !== "lookup_evidence" || action.effect !== "read" || typeof action.execute !== "function")
       throw new Error("The registered read-only evidence action is unavailable.");
     emit("action",action.name);
     const result = action.execute({dataset:input.dataset,fields});
-    const findings = gapsOnly ? result.filter(f => f.value === null) : result;
-    return {status:gapsOnly ? "gap_check" : "evidence",findings};
+    const findings = wantsGaps ? result.filter(f => f.value === null || requested.includes(f.field)) : result;
+    return {status:wantsGaps && !requested.length ? "gap_check" : "evidence",findings};
   }
   return agent(net.front, args);
 }
